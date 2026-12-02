@@ -36,7 +36,7 @@ if ($action === 'verify_reply') {
 }
 
 if ($action === 'test_email') {
-    $to = trim((string)($config['alert_email'] ?? $config['from_email'] ?? ''));
+    $to = trim((string)(!empty($config['alert_email']) ? $config['alert_email'] : ($config['from_email'] ?? '')));
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
         reply(['ok' => false, 'error' => 'Set your Alert Email or From Email in Automation Settings first.'], 400);
     }
