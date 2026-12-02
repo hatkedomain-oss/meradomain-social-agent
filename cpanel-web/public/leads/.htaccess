@@ -1,4 +1,4 @@
 Options -Indexes
-<FilesMatch "^(config.*\.php|password-hash\.php)$">
+<FilesMatch "^(config.*\.php|password-hash\.php|engine\.php)$">
  Require all denied
 </FilesMatch>
